@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Institutions Idappadi | Excellence in Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --gold: #c8963c;
+    --gold-light: #e8b96a;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --text-dark: #1a1a2e;
+    --text-mid: #4a4a6a;
+    --accent-red: #b83232;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(10, 22, 40, 0.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 150, 60, 0.25);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-emblem {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--navy);
+    box-shadow: 0 0 20px rgba(200, 150, 60, 0.4);
+    flex-shrink: 0;
+  }
+
+  .nav-name {
+    font-family: 'Playfair Display', serif;
+    color: var(--white);
+    line-height: 1.2;
+  }
+  .nav-name .main { font-size: 15px; font-weight: 700; letter-spacing: 0.5px; }
+  .nav-name .sub { font-size: 11px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--navy) !important;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: background 0.3s, transform 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; transform: translateY(-1px); }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0a1628 0%, #122040 40%, #1a2d50 70%, #0d1e38 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 84px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 800px 600px at 70% 50%, rgba(200,150,60,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 600px 400px at 10% 80%, rgba(30,60,120,0.4) 0%, transparent 60%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,150,60,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,150,60,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .hero-left { animation: fadeInLeft 1s ease both; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(200,150,60,0.15);
+    border: 1px solid rgba(200,150,60,0.4);
+    color: var(--gold);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero-badge::before { content: '★'; }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 68px);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero-title .accent { color: var(--gold); display: block; }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: rgba(255,255,255,0.65);
+    font-style: italic;
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .hero-stat { text-align: left; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .hero-stat .lbl {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 4px 20px rgba(200,150,60,0.35);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(200,150,60,0.5); }
+
+  .btn-outline {
+    border: 1.5px solid rgba(255,255,255,0.35);
+    color: var(--white);
+    padding: 14px 32px;
+    border-radius: 4px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .btn-outline:hover { border-color: var(--gold); background: rgba(200,150,60,0.1); }
+
+  .hero-right {
+    animation: fadeInRight 1s 0.3s ease both;
+    position: relative;
+  }
+
+  .hero-image-frame {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+
+  .hero-image-frame::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--gold), transparent, var(--gold));
+    border-radius: 14px;
+    z-index: -1;
+  }
+
+  .hero-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 420px;
+    background: linear-gradient(135deg, #122040, #1e3a6a);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+  .hero-img-placeholder .school-icon {
+    font-size: 80px;
+    filter: drop-shadow(0 0 20px rgba(200,150,60,0.5));
+  }
+  .hero-img-placeholder p {
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-align: center;
+    padding: 0 20px;
+  }
+
+  .floating-record-badge {
+    position: absolute;
+    bottom: -18px;
+    right: -18px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 12px;
+    padding: 16px 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    text-align: center;
+    min-width: 120px;
+  }
+  .floating-record-badge .big { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 900; line-height: 1; display: block; }
+  .floating-record-badge .small { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-top: 4px; display: block; }
+
+  /* ===== ABOUT ===== */
+  .about {
+    padding: 100px 48px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .section-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 24px;
+  }
+
+  .about-text p {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  .about-visual {
+    position: relative;
+  }
+
+  .about-card-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .about-card {
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 28px 24px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .about-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(10,22,40,0.25); }
+  .about-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .about-card.tall { grid-row: span 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: 250px; background: linear-gradient(160deg, #1a3a6a, #0a1628); }
+  .about-card .icon { font-size: 28px; margin-bottom: 12px; }
+  .about-card .val { font-family: 'Playfair Display', serif; font-size: 38px; font-weight: 700; color: var(--gold); line-height: 1; }
+  .about-card .label { font-size: 13px; color: rgba(255,255,255,0.65); margin-top: 4px; }
+
+  /* ===== SCHOOLS ===== */
+  .schools-section {
+    background: var(--navy);
+    padding: 100px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .schools-section::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(200,150,60,0.08) 0%, transparent 70%);
+  }
+
+  .schools-inner { max-width: 1200px; margin: 0 auto; }
+
+  .schools-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .schools-header .section-title { color: var(--white); }
+  .schools-header p { color: rgba(255,255,255,0.55); max-width: 560px; margin: 0 auto; font-size: 17px; line-height: 1.7; }
+
+  .schools-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .school-card {
+    border: 1px solid rgba(200,150,60,0.2);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    background: rgba(255,255,255,0.03);
+  }
+  .school-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+
+  .school-card-img {
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 60px;
+    background: linear-gradient(135deg, #0f2040, #1a3060);
+    position: relative;
+    overflow: hidden;
+  }
+  .school-card-img::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(10,22,40,0.9) 100%);
+  }
+
+  .school-card-body { padding: 28px; }
+  .school-type {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .school-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .school-desc { color: rgba(255,255,255,0.55); font-size: 15px; line-height: 1.7; margin-bottom: 20px; }
+
+  .school-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .school-feature {
+    background: rgba(200,150,60,0.12);
+    border: 1px solid rgba(200,150,60,0.2);
+    color: var(--gold-light);
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* ===== RECORDS ===== */
+  .records-section {
+    padding: 100px 48px;
+    background: var(--cream);
+  }
+
+  .records-inner { max-width: 1200px; margin: 0 auto; }
+
+  .records-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 60px;
+    gap: 24px;
+  }
+  .records-header-left { flex: 1; }
+  .records-header p { color: var(--text-mid); max-width: 480px; font-size: 17px; line-height: 1.7; }
+
+  .records-certified {
+    flex-shrink: 0;
+    background: var(--navy);
+    border-radius: 12px;
+    padding: 20px 24px;
+    text-align: center;
+    max-width: 220px;
+  }
+  .records-certified .cert-label { color: var(--gold); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .records-certified .cert-orgs { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.8; }
+
+  .records-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .record-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .record-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+  .record-card .rec-icon { font-size: 32px; margin-bottom: 14px; }
+  .record-card .rec-count { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .record-card .rec-title { font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.4; margin-bottom: 8px; }
+  .record-card .rec-date { font-size: 12px; color: var(--text-mid); }
+
+  .record-card.featured {
+    grid-column: span 2;
+    background: var(--navy);
+    border-left-color: var(--gold);
+    display: flex;
+    gap: 28px;
+    align-items: center;
+  }
+  .record-card.featured .rec-count { font-size: 52px; color: var(--gold); }
+  .record-card.featured .rec-title { color: var(--white); font-size: 18px; }
+  .record-card.featured .rec-date { color: rgba(255,255,255,0.45); }
+
+  /* ===== GALLERY ===== */
+  .gallery-section {
+    background: var(--navy);
+    padding: 100px 48px;
+  }
+  .gallery-inner { max-width: 1200px; margin: 0 auto; }
+  .gallery-header { text-align: center; margin-bottom: 50px; }
+  .gallery-header .section-title { color: var(--white); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 200px 200px;
+    gap: 16px;
+  }
+
+  .gallery-item {
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f2040, #1e3a6a);
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  .gallery-item.wide { grid-column: span 2; }
+  .gallery-item.tall { grid-row: span 2; }
+
+  .gallery-icon { font-size: 50px; opacity: 0.6; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(200,150,60,0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .gallery-overlay .ov-icon { font-size: 28px; }
+  .gallery-overlay .ov-text { color: var(--navy); font-weight: 700; font-size: 14px; text-align: center; padding: 0 16px; }
+
+  /* ===== CONTACT ===== */
+  .contact-section {
+    padding: 100px 48px;
+    background: var(--cream);
+  }
+  .contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-info { }
+  .contact-info .section-title { margin-bottom: 12px; }
+  .contact-info > p { color: var(--text-mid); font-size: 17px; line-height: 1.7; margin-bottom: 40px; }
+
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    transition: transform 0.2s;
+  }
+  .contact-item:hover { transform: translateX(4px); }
+  .contact-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(200,150,60,0.12);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+  .contact-text .label { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
+  .contact-text .val { font-size: 15px; color: var(--text-dark); font-weight: 500; }
+
+  .contact-form-wrap {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.08);
+  }
+  .contact-form-wrap h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: var(--navy);
+    margin-bottom: 24px;
+  }
+
+  .form-group { margin-bottom: 20px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--text-mid); margin-bottom: 8px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid #e0ddd8;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--text-dark);
+    background: var(--cream);
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); background: white; }
+  .form-group textarea { min-height: 110px; resize: vertical; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.2s;
+    margin-top: 4px;
+  }
+  .submit-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-1px); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #060e1c;
+    padding: 60px 48px 30px;
+    color: rgba(255,255,255,0.55);
+  }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 30px;
+  }
+
+  .footer-brand .logo-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .footer-brand .emblem { width: 40px; height: 40px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 18px; color: var(--navy); }
+  .footer-brand .name { font-family: 'Playfair Display', serif; color: var(--white); font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .footer-brand p { font-size: 13px; line-height: 1.8; max-width: 280px; }
+
+  .footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 13px; transition: color 0.3s; }
+  .footer-col ul a:hover { color: var(--gold); }
+
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+  .footer-bottom .copy { }
+  .footer-bottom .socials { display: flex; gap: 16px; }
+  .footer-bottom .socials a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 18px; transition: color 0.3s; }
+  .footer-bottom .socials a:hover { color: var(--gold); }
+
+  /* ===== ANNOUNCEMENTS TICKER ===== */
+  .ticker {
+    background: var(--gold);
+    padding: 12px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-inner {
+    display: flex;
+    animation: tickerMove 30s linear infinite;
+    white-space: nowrap;
+    gap: 80px;
+  }
+  .ticker-item {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ticker-item::before { content: '★'; font-size: 10px; }
+
+  /* ===== ACHIEVEMENTS ===== */
+  .achievements-section {
+    padding: 100px 48px;
+    background: linear-gradient(160deg, #0f2040, #0a1628);
+    position: relative;
+    overflow: hidden;
+  }
+  .achievements-inner { max-width: 1200px; margin: 0 auto; }
+
+  .achievements-header { text-align: center; margin-bottom: 60px; }
+  .achievements-header .section-title { color: var(--white); }
+  .achievements-header p { color: rgba(255,255,255,0.55); font-size: 17px; }
+
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .ach-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(200,150,60,0.15);
+    border-radius: 14px;
+    padding: 32px 24px;
+    text-align: center;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+  }
+  .ach-card:hover { border-color: var(--gold); background: rgba(200,150,60,0.08); transform: translateY(-6px); }
+  .ach-card .ach-icon { font-size: 44px; margin-bottom: 16px; }
+  .ach-card .ach-num { font-family: 'Playfair Display', serif; font-size: 44px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .ach-card .ach-label { color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.5; }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes tickerMove {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .float-anim { animation: float 3s ease-in-out infinite; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .hero-content { grid-template-columns: 1fr; gap: 40px; padding: 0 24px; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+    .schools-section, .records-section, .gallery-section, .contact-section, .achievements-section { padding: 60px 24px; }
+    .schools-grid { grid-template-columns: 1fr; }
+    .records-list { grid-template-columns: 1fr; }
+    .record-card.featured { grid-column: span 1; flex-direction: column; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item.wide, .gallery-item.tall { grid-column: span 1; grid-row: span 1; height: 160px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    .achievements-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .records-header { flex-direction: column; }
+    footer { padding: 48px 24px 24px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-emblem">U</div>
+    <div class="nav-name">
+      <div class="main">Universal Institutions</div>
+      <div class="sub">Idappadi · Salem</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#schools">Schools</a></li>
+    <li><a href="#records">Achievements</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- TICKER -->
+<div class="ticker" style="margin-top: 84px;">
+  <div class="ticker-inner">
+    <span class="ticker-item">15 Years of Academic Excellence</span>
+    <span class="ticker-item">11 World Records Achieved in 2026</span>
+    <span class="ticker-item">Certified by Elite World Records & Asian Book of Records</span>
+    <span class="ticker-item">Pre-KG to Grade XII · English Medium</span>
+    <span class="ticker-item">Call: +91 98659 09130</span>
+    <span class="ticker-item">universalidappadi.com</span>
+    <span class="ticker-item">15 Years of Academic Excellence</span>
+    <span class="ticker-item">11 World Records Achieved in 2026</span>
+    <span class="ticker-item">Certified by Elite World Records & Asian Book of Records</span>
+    <span class="ticker-item">Pre-KG to Grade XII · English Medium</span>
+    <span class="ticker-item">Call: +91 98659 09130</span>
+    <span class="ticker-item">universalidappadi.com</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-badge">Est. 2010 · Idappadi, Salem District</div>
+      <h1 class="hero-title">
+        Shaping Minds,
+        <span class="accent">Building Futures.</span>
+      </h1>
+      <p class="hero-tagline">"Committed to bringing world-class standards of education to every child, making dreams fulfilled."</p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">15+</div>
+          <div class="lbl">Years of Excellence</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">2500+</div>
+          <div class="lbl">Students</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">11</div>
+          <div class="lbl">World Records</div>
+        </div>
+      </div>
+      <div class="hero-buttons">
+        <a href="#schools" class="btn-primary">Explore Schools</a>
+        <a href="#contact" class="btn-outline">Admissions 2025–26</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-frame">
+        <div class="hero-img-placeholder float-anim">
+          <div class="school-icon">🏫</div>
+          <p>Universal Institutions Idappadi</p>
+        </div>
+        <div class="floating-record-badge">
+          <span class="big">11</span>
+          <span class="small">World Records 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div>
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-title">A Legacy of Learning in Idappadi</h2>
+    <div class="about-text">
+      <p>Universal Institutions was founded in 2010 with an unwavering mission: to bring world-class education to the children of Idappadi, Salem District. Over fifteen years, we have grown from a seed of vision into a fully-fledged academic family — nurturing thousands of bright minds from Pre-KG through Grade XII.</p>
+      <p>Located in Idappadi Taluk, our campuses house two distinct institutions — Universal Public Nursery & Primary School and Universal Matriculation Higher Secondary School — both committed to holistic, English-medium education that prepares students for a confident future.</p>
+      <p>In 2026, Universal Institutions made history by successfully achieving <strong>11 major Team World Records</strong> in a single festival — certified by Elite World Records, Asian Book of Records, Indian Book of Records and Tamilan Book of Records — a first-of-its-kind initiative in Salem District.</p>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-card-grid">
+      <div class="about-card tall">
+        <div class="icon">🏆</div>
+        <div class="val">11</div>
+        <div class="label">World Records — 2026</div>
+      </div>
+      <div class="about-card">
+        <div class="icon">👨‍🎓</div>
+        <div class="val">2500+</div>
+        <div class="label">Active Students</div>
+      </div>
+      <div class="about-card">
+        <div class="icon">📚</div>
+        <div class="val">Pre-KG–XII</div>
+        <div class="label">Grade Range</div>
+      </div>
+      <div class="about-card">
+        <div class="icon">🌐</div>
+        <div class="val">12</div>
+        <div class="label">Languages in Readathon</div>
+      </div>
+      <div class="about-card">
+        <div class="icon">🌱</div>
+        <div class="val">24,396</div>
+        <div class="label">Grow Bags Planted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOOLS -->
+<section class="schools-section" id="schools">
+  <div class="schools-inner">
+    <div class="schools-header">
+      <div class="section-eyebrow" style="justify-content: center; color: var(--gold);">Our Campuses</div>
+      <h2 class="section-title">Two Schools, One Vision</h2>
+      <p>Both campuses share the same commitment to excellence, discipline, and nurturing every child's unique potential.</p>
+    </div>
+    <div class="schools-grid">
+      <div class="school-card">
+        <div class="school-card-img">🌸</div>
+        <div class="school-card-body">
+          <div class="school-type">Nursery & Primary</div>
+          <div class="school-name">Universal Public Nursery & Primary School</div>
+          <p class="school-desc">Founded in 2010, this campus nurtures children from Pre-KG through Grade V with a loving, stimulating environment. English-medium instruction, co-educational, with 21 classrooms and dedicated activity spaces.</p>
+          <div class="school-features">
+            <span class="school-feature">Pre-KG to Grade V</span>
+            <span class="school-feature">English Medium</span>
+            <span class="school-feature">Co-Educational</span>
+            <span class="school-feature">21 Classrooms</span>
+          </div>
+        </div>
+      </div>
+      <div class="school-card">
+        <div class="school-card-img">🎓</div>
+        <div class="school-card-body">
+          <div class="school-type">Matriculation Higher Secondary</div>
+          <div class="school-name">Universal Matriculation Higher Secondary School</div>
+          <p class="school-desc">A premier institution offering Grades VI through XII under the Tamil Nadu Matriculation Board. Known for academic rigor, performing arts, sports, and a culture of record-breaking achievement.</p>
+          <div class="school-features">
+            <span class="school-feature">Grade VI to XII</span>
+            <span class="school-feature">Matric Board</span>
+            <span class="school-feature">Arts & Sports</span>
+            <span class="school-feature">World Records</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORDS -->
+<section class="records-section" id="records">
+  <div class="records-inner">
+    <div class="records-header">
+      <div class="records-header-left">
+        <div class="section-eyebrow">World Records Festival 2026</div>
+        <h2 class="section-title">11 Records. One Historic Festival.</h2>
+        <p>In January–February 2026, Universal Institutions hosted the first-ever Universal World Records Festival in Salem District, achieving 11 certified Team World Records in a single unified event.</p>
+      </div>
+      <div class="records-certified">
+        <div class="cert-label">Certified By</div>
+        <div class="cert-orgs">Elite World Records<br>Asian Book of Records<br>Indian Book of Records<br>Tamilan Book of Records</div>
+      </div>
+    </div>
+    <div class="records-list">
+      <div class="record-card featured">
+        <div>
+          <div class="rec-icon">🌱</div>
+          <div class="rec-count">24,396</div>
+        </div>
+        <div>
+          <div class="rec-title">Most Grow Bags Planted with Seeds in 3 Hours by a Team — 9,000+ participants, with 50% donated to Green Tamil Nadu Mission</div>
+          <div class="rec-date">January 26, 2026</div>
+        </div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">📖</div>
+        <div class="rec-count">56 Hrs</div>
+        <div class="rec-title">Most Participants in a Readathon Relay (12 languages)</div>
+        <div class="rec-date">Jan 20–22, 2026 · 2,122 qualified</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">🔢</div>
+        <div class="rec-count">10,000+</div>
+        <div class="rec-title">Most Participants Demonstrating Math Concepts in 24 Hours</div>
+        <div class="rec-date">Jan 20–21, 2026 · 1,460 students</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">⚗️</div>
+        <div class="rec-count">118</div>
+        <div class="rec-title">Most Participants Recalling Periodic Table Elements in 24 Hours</div>
+        <div class="rec-date">Jan 20–21, 2026 · 1,046 qualified</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">🧒</div>
+        <div class="rec-count">615</div>
+        <div class="rec-title">Most Pre-Schoolers Recalling Early Learning Facts in 12 Hours</div>
+        <div class="rec-date">January 21, 2026</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">🎗️</div>
+        <div class="rec-count">1,257</div>
+        <div class="rec-title">Most Participants in a Sports Drill While Holding Ribbons</div>
+        <div class="rec-date">January 22, 2026 · 5 min 34 sec</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">🎨</div>
+        <div class="rec-count">4,327</div>
+        <div class="rec-title">Most Images Colored by a Team in 1 Hour (Single Venue)</div>
+        <div class="rec-date">January 22, 2026 · 1,848 students</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">📱</div>
+        <div class="rec-count">2,515</div>
+        <div class="rec-title">Digital Detox Pledge — Most Participants (Multiple Venues)</div>
+        <div class="rec-date">2026</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">🧹</div>
+        <div class="rec-count">1,250</div>
+        <div class="rec-title">Most Participants in a Broom Dance (Swachh Bharat Mission)</div>
+        <div class="rec-date">2026</div>
+      </div>
+      <div class="record-card">
+        <div class="rec-icon">🎭</div>
+        <div class="rec-count">125</div>
+        <div class="rec-title">Most Categories of Performing Arts & Creative Skills in 6 Hours</div>
+        <div class="rec-date">January 31, 2026 · 2,503 students</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS METRICS -->
+<section class="achievements-section">
+  <div class="achievements-inner">
+    <div class="achievements-header">
+      <div class="section-eyebrow" style="justify-content: center;">By The Numbers</div>
+      <h2 class="section-title">Excellence, Measured</h2>
+      <p>The Universal World Records Festival 2026 brought together an extraordinary community.</p>
+    </div>
+    <div class="achievements-grid">
+      <div class="ach-card">
+        <div class="ach-icon">👥</div>
+        <div class="ach-num">9,000+</div>
+        <div class="ach-label">Participants in the Grow Bag Record</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">📝</div>
+        <div class="ach-num">2,503</div>
+        <div class="ach-label">Students in Performing Arts Showcase</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🌐</div>
+        <div class="ach-num">12</div>
+        <div class="ach-label">Languages Read in Readathon Relay</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🏅</div>
+        <div class="ach-num">4</div>
+        <div class="ach-label">Record Books Certifying Our Achievements</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-inner">
+    <div class="gallery-header">
+      <div class="section-eyebrow" style="justify-content: center; color: var(--gold);">Campus Life</div>
+      <h2 class="section-title" style="color: var(--white);">Life at Universal Institutions</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <div class="gallery-icon">🌿</div>
+        <div class="gallery-overlay">
+          <div class="ov-icon">🔍</div>
+          <div class="ov-text">Grow Bag Record — 24,396 bags planted</div>
+        </div>
+      </div>
+      <div class="gallery-item tall">
+        <div class="gallery-icon">🎓</div>
+        <div class="gallery-overlay">
+          <div class="ov-icon">🔍</div>
+          <div class="ov-text">Academic Events & Ceremonies</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-icon">🎭</div>
+        <div class="gallery-overlay">
+          <div class="ov-icon">🔍</div>
+          <div class="ov-text">125 Performing Arts Categories</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-icon">🏆</div>
+        <div class="gallery-overlay">
+          <div class="ov-icon">🔍</div>
+          <div class="ov-text">World Records Festival 2026</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-icon">📚</div>
+        <div class="gallery-overlay">
+          <div class="ov-icon">🔍</div>
+          <div class="ov-text">56-Hour Readathon in 12 Languages</div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-icon">🎗️</div>
+        <div class="gallery-overlay">
+          <div class="ov-icon">🔍</div>
+          <div class="ov-text">Synchronized Ribbon Sports Drill</div>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; color: rgba(255,255,255,0.4); margin-top: 28px; font-size: 14px;">📸 Visit our Facebook page for the latest photos · <strong style="color: var(--gold);">Universal Institutions Idappadi</strong></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-eyebrow">Get In Touch</div>
+      <h2 class="section-title">Admissions & Enquiries</h2>
+      <p>We welcome families to visit our campus and discover the Universal difference. For admissions, partnerships, or general enquiries, reach out to us today.</p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-text">
+            <div class="label">Address</div>
+            <div class="val">Gbhss.Idappadi, Avaniperur (East), Idappadi Taluk, Salem District, Tamil Nadu — 637105</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-text">
+            <div class="label">Phone</div>
+            <div class="val">+91 98659 09130</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div class="contact-text">
+            <div class="label">Website</div>
+            <div class="val">universalidappadi.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📘</div>
+          <div class="contact-text">
+            <div class="label">Facebook</div>
+            <div class="val">Universal Institutions Idappadi</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <h3>Send an Enquiry</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Parent / Guardian Name</label>
+          <input type="text" placeholder="Your full name">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Student Name</label>
+        <input type="text" placeholder="Child's name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Applying for Grade</label>
+          <select>
+            <option>Select Grade</option>
+            <option>Pre-KG</option>
+            <option>LKG</option>
+            <option>UKG</option>
+            <option>Grade I</option>
+            <option>Grade II</option>
+            <option>Grade III</option>
+            <option>Grade IV</option>
+            <option>Grade V</option>
+            <option>Grade VI</option>
+            <option>Grade VII</option>
+            <option>Grade VIII</option>
+            <option>Grade IX</option>
+            <option>Grade X</option>
+            <option>Grade XI</option>
+            <option>Grade XII</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Academic Year</label>
+          <select>
+            <option>2025–2026</option>
+            <option>2026–2027</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Message / Questions</label>
+        <textarea placeholder="Any specific queries about admissions, facilities, or the school?"></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We will contact you shortly.')">Submit Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-wrap">
+          <div class="emblem">U</div>
+          <div class="name">Universal Institutions<br>Idappadi</div>
+        </div>
+        <p>Committed to bringing world-class standards of education to every child in Idappadi, shaping futures and making dreams come true since 2010.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#schools">Our Schools</a></li>
+          <li><a href="#records">World Records</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Schools</h4>
+        <ul>
+          <li><a href="#">Universal Public N&P School</a></li>
+          <li><a href="#">Universal Matric Hr. Sec. School</a></li>
+          <li><a href="#">Admissions 2025–26</a></li>
+          <li><a href="#">Academic Calendar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+919865909130">+91 98659 09130</a></li>
+          <li><a href="#">universalidappadi.com</a></li>
+          <li><a href="#">Idappadi, Salem — 637105</a></li>
+          <li><a href="#">Tamil Nadu, India</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copy">© 2025 Universal Institutions Idappadi. All rights reserved. Salem District, Tamil Nadu.</div>
+      <div class="socials">
+        <a href="#" title="Facebook">📘</a>
+        <a href="#" title="WhatsApp">💬</a>
+        <a href="#" title="YouTube">▶️</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.about-card, .school-card, .record-card, .ach-card, .contact-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  // Nav scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.padding = '12px 48px';
+    } else {
+      nav.style.padding = '18px 48px';
+    }
+  });
+</script>
+</body>
+</html>
